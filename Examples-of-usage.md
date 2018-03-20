@@ -22,5 +22,6 @@ foreach($folders as $folder) {
 }
 
 var_dump($mails_ids);
+```
 
 # Example #2
