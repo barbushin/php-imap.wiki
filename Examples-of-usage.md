@@ -25,3 +25,22 @@ var_dump($mails_ids);
 ```
 
 # Example #2
+
+```php
+$mailbox = new PhpImap\Mailbox(
+	'{outlook.office365.com:993/imap/ssl}', 
+	'example@gmail.com', 
+	'password', 
+	__DIR__,
+	'US-ASCII' // force charset different from UTF-8
+);
+
+// Calls imap_check(); 
+// http://php.net/manual/en/function.imap-check.php
+$info = $mailbox->imap('check');
+
+// Show current time for the mailbox
+$current_server_time = isset($info->Date) && $info->Date ? date('Y-m-d H:i:s', strtotime($info->Date)) : 'unknown';
+
+echo $current_server_time;
+```
