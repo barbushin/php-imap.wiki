@@ -1,6 +1,6 @@
 # Example #1
 
-	<?php
+	```php
 		$mailbox = new PhpImap\Mailbox(
 		'{imap.gmail.com:993/ssl/novalidate-cert/imap}', 
 		'example@gmail.com', 
