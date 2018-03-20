@@ -1,7 +1,7 @@
 # Example #1
 
 ```php
-	$mailbox = new PhpImap\Mailbox(
+$mailbox = new PhpImap\Mailbox(
 	'{imap.gmail.com:993/ssl/novalidate-cert/imap}', 
 	'example@gmail.com', 
 	'password', 
