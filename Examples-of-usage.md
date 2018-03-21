@@ -26,6 +26,8 @@ var_dump($mails_ids);
 
 # Example #2
 
+Method `imap()` allow to call **any** imap function in a context of the the instance. 
+
 ```php
 $mailbox = new PhpImap\Mailbox(
 	'{outlook.office365.com:993/imap/ssl}', 
