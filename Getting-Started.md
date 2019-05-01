@@ -83,12 +83,18 @@ $mailbox = new PhpImap\Mailbox(
 	'US-ASCII' // Server encoding (optional)
 );
 
+try {
+	// Search in mailbox folder for specific emails
+	// PHP.net imap_search criteria: http://php.net/manual/en/function.imap-search.php
+	// Here, we search for "all" emails
+	$mails_ids = $mailbox->searchMailbox('ALL');
+} catch(ConnectionException $ex) {
+	echo "IMAP connection failed: " . $ex;
+	die();
+}
+
 // Change default path delimiter '.' to '/'
 $mailbox->setPathDelimiter('/');
-
-// Search in mailbox folder for specific emails
-// Here, we search for "all" emails
-$mails_ids = $mailbox->searchMailbox('ALL');
 
 // Switch server encoding
 $mailbox->setServerEncoding('UTF-8');
