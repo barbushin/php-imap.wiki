@@ -88,7 +88,7 @@ try {
 	// PHP.net imap_search criteria: http://php.net/manual/en/function.imap-search.php
 	// Here, we search for "all" emails
 	$mails_ids = $mailbox->searchMailbox('ALL');
-} catch(ConnectionException $ex) {
+} catch(PhpImap\ConnectionException $ex) {
 	echo "IMAP connection failed: " . $ex;
 	die();
 }
