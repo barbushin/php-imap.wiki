@@ -63,7 +63,7 @@ $mailbox = new PhpImap\Mailbox(
 );
 ```
 
-## Example 3) Disable processing of attachments to boost performance
+# Disable processing of attachments to boost performance
 
 By default, all fetched emails will be parsed to extract the attachments. When you don't need those attachments it makes sense to skip this task in order to significantly improve the performance:
 
