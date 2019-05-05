@@ -63,6 +63,14 @@ $mailbox = new PhpImap\Mailbox(
 );
 ```
 
+## Example 3) Disable processing of attachments to boost performance
+
+By default, all fetched emails will be parsed to extract the attachments. When you don't need those attachments it makes sense to skip this task in order to significantly improve the performance:
+
+```php
+$mailbox->setAttachmentsIgnore(true);
+```
+
 # Full Example
 
 Next, you will see a sample code how you can use this library.
@@ -103,6 +111,10 @@ $mailbox->setServerEncoding('UTF-8');
 // Useful, when you did not set it at the beginning or
 // when you need a different folder for eg. each email sender
 $mailbox->setAttachmentsDir('/var/www/example.com/ticket-system/imap/attachments');
+
+// Disable processing of attachments, if you do not require the attachments
+// This significantly improves the performance
+$mailbox->setAttachmentsIgnore(true);
 
 // Loop through all emails
 foreach($mails_ids as $mail_id) {
