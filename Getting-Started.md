@@ -71,6 +71,26 @@ By default, all fetched emails will be parsed to extract the attachments. When y
 $mailbox->setAttachmentsIgnore(true);
 ```
 
+# Show, if email has attachments or not
+
+Using the method `hasAttachments()` you are able to see, if your current email has attachments or not, even when you have disabled the processing of attachments:
+
+```php
+// Get any message
+// In this example, we will just take the first one
+$mail = $mailbox->getMail($mailsIds[0]);
+
+// Show, if $mail has one or more attachments
+echo "\nMail has attachments? ";
+if($mail->hasAttachments()) {
+	echo "Yes\n";
+} else {
+	echo "No\n";
+}
+```
+
+Note: The number of attachments is only available, when you process the attachments. Otherwise, `getAttachments()` will be empty.
+
 # Full Example
 
 Next, you will see a sample code how you can use this library.
@@ -132,6 +152,14 @@ foreach($mails_ids as $mail_id) {
 	echo "to: " . $email->to;
 	echo "subject: " . $email->subject;
 	echo "message_id: " . $email->messageId;
+
+	echo "mail has attachments? ";
+	if($email->hasAttachments()) {
+		echo "Yes\n";
+	} else {
+		echo "No\n";
+	}
+
 	if(!empty($email->getAttachments())) {
 		echo count($email->getAttachments()) . " attachements";
 	}
