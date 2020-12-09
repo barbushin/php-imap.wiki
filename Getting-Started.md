@@ -175,7 +175,7 @@ foreach($mails_ids as $mail_id) {
                 echo "+------ IGNORING: Auto-Reply ------+";
 	}
 
-	if(!empty($email_content->precedence)) {
+	if(!empty($email->precedence)) {
 		// Mark email as "read" / "seen"
 		$mailbox->markMailAsRead($mail_id);
 		echo "+------ IGNORING: Non-Delivery Report/Receipt ------+";
