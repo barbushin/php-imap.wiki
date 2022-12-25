@@ -39,7 +39,7 @@ $mailbox = new PhpImap\Mailbox(
 
 // Calls imap_check(); 
 // http://php.net/manual/en/function.imap-check.php
-$info = $mailbox->imap('check');
+$info = $mailbox->checkMailbox();
 
 // Show current time for the mailbox
 $current_server_time = isset($info->Date) && $info->Date ? date('Y-m-d H:i:s', strtotime($info->Date)) : 'unknown';
